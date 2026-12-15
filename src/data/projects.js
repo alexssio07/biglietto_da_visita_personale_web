@@ -11,8 +11,58 @@
 //   2. aggiungi i testi in `projects.items.<id>` in entrambi i file di traduzione.
 // =============================================================================
 import portfolioImage from "../assets/anteprima_sito_web.png";
+import tiricordoioImage from "../assets/tiricordoio_anteprima.jpg";
+import tiricordoioIcon from "../assets/tiricordoio_icona.png";
+import jarvisImage from "../assets/jarvis_anteprima.jpg";
+import jarvisIcon from "../assets/jarvis_icona.png";
+
+// Campi di ogni progetto:
+//   image  -> immagine grande (pagina "Tutti i progetti")
+//   thumb  -> miniatura nella lista della home (facoltativa, altrimenti `image`)
+//   link   -> link principale (sito o repository); `null` se il progetto è privato
+//   repo   -> repository GitHub, se diverso da `link` (facoltativo)
 
 export const projects = [
+  {
+    id: "tiricordoio",
+    image: tiricordoioImage,
+    thumb: tiricordoioIcon,
+    technologies: [
+      "C#",
+      ".NET MAUI",
+      "Android",
+      "IA on-device (Gemini Nano)",
+      "Cloudflare Workers",
+      "Google Drive API",
+      "Google Play Billing",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Claude AI",
+    ],
+    link: "https://www.tiricordoio.it/",
+    repo: "https://github.com/alexssio07/tiricordoio-website",
+  },
+  {
+    id: "jarvis",
+    image: jarvisImage,
+    thumb: jarvisIcon,
+    technologies: [
+      "Python",
+      "FastAPI",
+      "Gemini API",
+      "Ollama",
+      "LM Studio",
+      "faster-whisper",
+      "Kokoro TTS",
+      "SQLite",
+      "Telegram Bot",
+      "Home Assistant",
+      "Google Calendar API",
+      "Claude AI",
+    ],
+    link: null,
+  },
   {
     id: "ervongola",
     image:

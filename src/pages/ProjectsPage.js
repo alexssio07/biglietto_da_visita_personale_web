@@ -9,7 +9,7 @@ import {
   Container,
   Typography,
 } from "@mui/material";
-import { FaArrowLeft, FaGithub } from "react-icons/fa";
+import { FaArrowLeft, FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { projects } from "../data/projects";
@@ -94,7 +94,7 @@ const ProjectsPage = ({ onBack }) => {
                     component="img"
                     image={project.image}
                     alt={t(`${base}.title`)}
-                    sx={{ height: { xs: 200, md: 280 }, objectFit: "cover" }}
+                    sx={{ height: { xs: 200, md: 280 }, objectFit: "cover", objectPosition: "top" }}
                   />
                   <CardContent sx={{ p: { xs: 2.5, md: 4 } }}>
                     <Typography
@@ -135,24 +135,54 @@ const ProjectsPage = ({ onBack }) => {
                       ))}
                     </Box>
 
-                    <Button
-                      variant="outlined"
-                      component="a"
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      startIcon={<FaGithub />}
-                      sx={{
-                        color: "#00e5ff",
-                        borderColor: "#00e5ff",
-                        "&:hover": {
+                    {/* Pulsanti: sito, repository GitHub, oppure nota "progetto privato" */}
+                    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2, alignItems: "center" }}>
+                      {project.link && !project.link.includes("github.com") && (
+                        <Button
+                          variant="outlined"
+                          component="a"
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          startIcon={<FaExternalLinkAlt />}
+                          sx={{
+                          color: "#00e5ff",
                           borderColor: "#00e5ff",
-                          bgcolor: "rgba(0, 229, 255, 0.1)",
-                        },
-                      }}
-                    >
-                      {t("projectsPage.github")}
-                    </Button>
+                          "&:hover": {
+                            borderColor: "#00e5ff",
+                            bgcolor: "rgba(0, 229, 255, 0.1)",
+                          },
+                        }}
+                        >
+                          {t("projectsPage.site")}
+                        </Button>
+                      )}
+                      {(project.repo || (project.link && project.link.includes("github.com"))) && (
+                        <Button
+                          variant="outlined"
+                          component="a"
+                          href={project.repo || project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          startIcon={<FaGithub />}
+                          sx={{
+                          color: "#00e5ff",
+                          borderColor: "#00e5ff",
+                          "&:hover": {
+                            borderColor: "#00e5ff",
+                            bgcolor: "rgba(0, 229, 255, 0.1)",
+                          },
+                        }}
+                        >
+                          {t("projectsPage.github")}
+                        </Button>
+                      )}
+                      {!project.link && !project.repo && (
+                        <Typography sx={{ color: "#90caf9", fontStyle: "italic" }}>
+                          {t("projectsPage.private")}
+                        </Typography>
+                      )}
+                    </Box>
                   </CardContent>
                 </Card>
               </motion.div>

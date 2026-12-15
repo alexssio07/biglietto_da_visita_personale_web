@@ -9,12 +9,14 @@ import {
   FaTelegram,
   FaLink,
   FaTwitter,
+  FaGithub,
 } from "react-icons/fa";
 
 // Elenco dei social: per aggiungerne uno basta aggiungere una riga.
 // `color` è il colore del brand: viene usato sia per l'icona sia per
 // l'effetto "luce" quando ci si passa sopra con il cursore.
 const socials = [
+  { label: "GitHub", href: "https://github.com/alexssio07", color: "#ffffff", Icon: FaGithub },
   { label: "YouTube", href: "https://www.youtube.com/c/Alexssio", color: "#ea4335", Icon: FaYoutube },
   { label: "Instagram", href: "https://instagram.com/alexssio_23", color: "#DD2A7B", Icon: FaInstagram },
   { label: "TikTok", href: "https://tiktok.com/@alexssio_23", color: "#ffffff", Icon: FaTiktok },

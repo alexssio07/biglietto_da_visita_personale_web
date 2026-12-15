@@ -23,13 +23,40 @@
             "part_3": "A concrete example of my passion for creation is the integrated system that I developed for my community: it combines Discord and Telegram through custom bots, offering a unique interactive experience with speech synthesis and automatic notifications between the two platforms. The Discord bot runs 24/7 on my Raspberry Pi 4, where I installed CasaOS, an operating system that allows me to manage Docker containers to host different applications, including the bot itself. In my free time, besides keeping my projects active on GitHub, I run a small and friendly Discord community.",
             "part_4": "I am constantly inspired by new ideas for innovative projects, even if I do not always manage to complete them all. One of my biggest dreams is to publish a product of my own, in particular a video game for which I have already written detailed design documentation. Unfortunately, given the complexity of the project and time constraints, I have not yet been able to finish it, but it remains one of my main goals."
         },
-        "description2": "I am always looking for new technologies to learn and exciting projects to work on. My philosophy is that continuous learning is the key to staying relevant in a rapidly evolving field like technology."
+        "description2": "I am always looking for new technologies to learn and exciting projects to work on. Lately I have been increasingly adopting artificial intelligence in my development work: with AI I built the Ti ricordo io! app and my personal assistant Jarvis, learning to guide it with precise instructions, review its work and correct it step by step. My philosophy is that continuous learning is the key to staying relevant in a rapidly evolving field like technology."
     },
     "projects": {
         "title": "My Projects",
         "see_all": "See all projects",
         "open_github": "Open on GitHub",
         "items": {
+            "tiricordoio": {
+                "title": "Ti ricordo io!",
+                "short": "Android app that reminds the whole family about car tax, insurance, bills, documents and subscriptions.",
+                "long": "An app to never miss a deadline again: car, documents, bills and subscriptions, with reminders at the right time and a list shared with the family. It is written in C# with .NET MAUI and I built it entirely with artificial intelligence: I started from a prompt describing the app, then tested every version on my Android phone and had the AI fix bugs and details with precise instructions and screenshots, up to the final version. It is now being published on Google Play.",
+                "features": [
+                    "Reminders for car, documents, bills and subscriptions, also in the phone calendar",
+                    "Dates read from a photo of the document, on the phone",
+                    "Assistant that turns a sentence into a reminder with on-device AI",
+                    "Family group with a shared list",
+                    "Bill comparison with electricity and gas offers on the market",
+                    "Encrypted data on the phone, backup on Google Drive",
+                    "Built with Claude AI"
+                ]
+            },
+            "jarvis": {
+                "title": "Jarvis – personal AI assistant",
+                "short": "Personal AI assistant with voice, memory and specialised agents, built from scratch in Python.",
+                "long": "A personal assistant inspired by Iron Man's Jarvis, designed from scratch and built with the help of AI. A Python orchestrator routes requests between specialised agents and language models (Gemini, or local models with Ollama and LM Studio), with voice conversation, persistent memory and a HUD-style interface. The next step is running it locally on a Mac mini: faster and isolated.",
+                "features": [
+                    "Voice conversation: speech recognition with faster-whisper and speech synthesis with Kokoro",
+                    "Persistent memory with semantic search (SQLite and embeddings)",
+                    "Multi-agent orchestrator with tool calling: calendar, reminders, shifts, weather, web search",
+                    "Reads PDFs, Excel files and screenshots (OCR)",
+                    "Integrations with Google Calendar and Tasks, Home Assistant and Telegram",
+                    "Web interface (FastAPI) and Windows app"
+                ]
+            },
             "ervongola": {
                 "title": "Er Vongola Bot",
                 "short": "A custom Discord bot built in Python with advanced features for community management.",
@@ -53,7 +80,8 @@
                     "Deployed on Vercel"
                 ]
             }
-        }
+        },
+        "open_link": "Open the project"
     },
     "projects3d": {
         "title": "3D Projects",
@@ -74,6 +102,8 @@
         "back": "Back to home",
         "features": "Main features",
         "technologies": "Technologies used",
-        "github": "View on GitHub"
+        "github": "View on GitHub",
+        "site": "Visit the website",
+        "private": "Private project: the source code is not public."
     }
 }

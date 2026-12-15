@@ -23,13 +23,40 @@
             "part_3": "Un esempio concreto della mia passione per la creazione è il sistema integrato che ho sviluppato per la mia community: unisce Discord e Telegram attraverso bot personalizzati, offrendo un'esperienza interattiva unica, con sintesi vocale e notifiche automatiche tra le due piattaforme. Il bot Discord è in esecuzione 24 ore su 24 sul mio Raspberry Pi 4, dove ho installato CasaOS, un sistema operativo che mi permette di gestire container Docker per ospitare diverse applicazioni, incluso il bot stesso. Nel tempo libero, oltre a portare avanti i miei progetti su GitHub, gestisco una piccola e simpatica community Discord.",
             "part_4": "Sono costantemente stimolato da nuove idee per progetti innovativi, anche se non sempre riesco a portarli tutti a termine. Uno dei miei più grandi sogni è pubblicare un prodotto tutto mio, in particolare un videogioco, per il quale ho già scritto una dettagliata documentazione di design. Purtroppo, data la complessità del progetto e i limiti di tempo, non sono ancora riuscito a completarlo, ma resta uno dei miei obiettivi principali."
         },
-        "description2": "Sono sempre alla ricerca di nuove tecnologie da imparare e di nuovi progetti stimolanti su cui lavorare. La mia filosofia è che l'apprendimento continuo sia la chiave per restare al passo in un settore in rapida evoluzione come quello tecnologico."
+        "description2": "Sono sempre alla ricerca di nuove tecnologie da imparare e di nuovi progetti stimolanti su cui lavorare. Negli ultimi mesi mi sto adattando sempre di più all'uso dell'intelligenza artificiale nello sviluppo: con l'IA ho realizzato l'app Ti ricordo io! e il mio assistente personale Jarvis, imparando a guidarla con istruzioni precise, a verificarne il lavoro e a correggerla passo dopo passo. La mia filosofia è che l'apprendimento continuo sia la chiave per restare al passo in un settore in rapida evoluzione come quello tecnologico."
     },
     "projects": {
         "title": "I miei progetti",
         "see_all": "Vedi tutti i progetti",
         "open_github": "Apri su GitHub",
         "items": {
+            "tiricordoio": {
+                "title": "Ti ricordo io!",
+                "short": "App Android che ricorda bollo, assicurazione, bollette, documenti e abbonamenti di tutta la famiglia.",
+                "long": "Un'app per non dimenticare più nessuna scadenza: auto, documenti, bollette e abbonamenti, con promemoria al momento giusto e una lista condivisa con la famiglia. È scritta in C# con .NET MAUI e l'ho realizzata interamente con l'intelligenza artificiale: sono partito da un prompt che descriveva l'app, poi ho provato ogni versione sul mio telefono Android e ho fatto correggere all'IA bug e dettagli con istruzioni precise e screenshot, fino alla versione finale. Ora è in pubblicazione su Google Play.",
+                "features": [
+                    "Promemoria per auto, documenti, bollette e abbonamenti, anche nel calendario del telefono",
+                    "Lettura delle date dalla foto del documento, direttamente sul telefono",
+                    "Assistente che trasforma una frase in promemoria con l'IA integrata nel telefono",
+                    "Gruppo famiglia con lista condivisa",
+                    "Confronto della bolletta con le offerte luce e gas del mercato",
+                    "Dati cifrati sul telefono, backup su Google Drive",
+                    "Sviluppata con Claude AI"
+                ]
+            },
+            "jarvis": {
+                "title": "Jarvis – assistente IA personale",
+                "short": "Assistente IA personale con voce, memoria e agenti specializzati, sviluppato da zero in Python.",
+                "long": "Un assistente personale ispirato al Jarvis di Iron Man, progettato da zero e sviluppato con l'aiuto dell'IA. Un orchestratore in Python smista le richieste tra agenti specializzati e modelli linguistici (Gemini, oppure modelli locali con Ollama e LM Studio), con conversazione a voce, memoria persistente e un'interfaccia in stile HUD. Il prossimo passo è farlo girare in locale su un Mac mini: più veloce e isolato.",
+                "features": [
+                    "Conversazione a voce: riconoscimento vocale con faster-whisper e sintesi vocale con Kokoro",
+                    "Memoria persistente con ricerca semantica (SQLite ed embedding)",
+                    "Orchestratore multi-agente con tool calling: calendario, promemoria, turni, meteo, ricerca sul web",
+                    "Lettura di PDF, file Excel e screenshot (OCR)",
+                    "Integrazioni con Google Calendar e Tasks, Home Assistant e Telegram",
+                    "Interfaccia web (FastAPI) e app per Windows"
+                ]
+            },
             "ervongola": {
                 "title": "Er Vongola Bot",
                 "short": "Un bot Discord personalizzato sviluppato in Python con funzionalità avanzate per la gestione della community.",
@@ -53,7 +80,8 @@
                     "Pubblicazione su Vercel"
                 ]
             }
-        }
+        },
+        "open_link": "Apri il progetto"
     },
     "projects3d": {
         "title": "Progetti 3D",
@@ -74,6 +102,8 @@
         "back": "Torna alla home",
         "features": "Funzionalità principali",
         "technologies": "Tecnologie utilizzate",
-        "github": "Vedi su GitHub"
+        "github": "Vedi su GitHub",
+        "site": "Visita il sito",
+        "private": "Progetto privato: il codice non è pubblico."
     }
 }

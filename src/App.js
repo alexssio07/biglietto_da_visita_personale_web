@@ -44,22 +44,37 @@ const professions = [
 
 // Competenze mostrate come "chip" nella sezione "Chi sono"
 const skills = [
-  "React",
-  "Node.js",
+  // Sviluppo
+  "C#",
+  ".NET Core / .NET 8",
+  ".NET Framework",
+  ".NET MAUI",
   "Python",
   "JavaScript",
+  "TypeScript",
+  "React",
+  "Angular",
+  "Node.js",
   "HTML/CSS",
   "Material UI",
-  "MongoDB",
   "SQL",
   "MS SQL",
+  "MongoDB",
   "Git",
   "Docker",
-  "C#",
-  ".Net Core",
+  "Kubernetes",
+  "Azure",
+  // Intelligenza artificiale
+  "IA generativa e LLM",
+  "Sviluppo assistito dall'IA",
+  "Claude AI",
+  "Prompt engineering",
+  "Agenti IA e tool calling",
+  "Gemini API",
+  "Ollama",
+  // Altro
   "Unity 3D",
   "Unreal Engine",
-  ".Net Framework",
   "3D Printing",
   "Content Creation",
   "Video Maker",
@@ -542,6 +557,8 @@ function App() {
                 );
                 const hiddenTechCount =
                   project.technologies.length - visibleTech.length;
+                // Link della card: sito/repository; i progetti privati non hanno link
+                const cardHref = project.link || project.repo;
 
                 return (
                   <Card
@@ -561,13 +578,17 @@ function App() {
                       (stessa azione del vecchio pulsante "Vedi su GitHub").
                     */}
                     <CardActionArea
-                      component="a"
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${t(`${base}.title`)} - ${t(
-                        "projects.open_github"
-                      )}`}
+                      {...(cardHref
+                        ? {
+                            component: "a",
+                            href: cardHref,
+                            target: "_blank",
+                            rel: "noopener noreferrer",
+                          }
+                        : { component: "div" })}
+                      aria-label={`${t(`${base}.title`)}${
+                        cardHref ? ` - ${t("projects.open_link")}` : ""
+                      }`}
                       sx={{
                         display: "flex",
                         alignItems: "center",
@@ -578,7 +599,7 @@ function App() {
                     >
                       <CardMedia
                         component="img"
-                        image={project.image}
+                        image={project.thumb || project.image}
                         alt={t(`${base}.title`)}
                         sx={{
                           width: { xs: 56, sm: 72 },
@@ -638,9 +659,11 @@ function App() {
                         </Box>
                       </CardContent>
                       {/* Icona che indica che il clic apre un link esterno */}
-                      <Box sx={{ color: "#00e5ff", pr: 1, display: "flex" }}>
-                        <FaExternalLinkAlt />
-                      </Box>
+                      {cardHref && (
+                        <Box sx={{ color: "#00e5ff", pr: 1, display: "flex" }}>
+                          <FaExternalLinkAlt />
+                        </Box>
+                      )}
                     </CardActionArea>
                   </Card>
                 );
