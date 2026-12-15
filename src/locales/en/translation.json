@@ -81,7 +81,8 @@
                 ]
             }
         },
-        "open_link": "Open the project"
+        "open_link": "Open the project",
+        "open_details": "Project details"
     },
     "projects3d": {
         "title": "3D Projects",
@@ -104,6 +105,7 @@
         "technologies": "Technologies used",
         "github": "View on GitHub",
         "site": "Visit the website",
-        "private": "Private project: the source code is not public."
+        "private": "Private project: the source code is not public.",
+        "close": "Close"
     }
 }

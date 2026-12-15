@@ -13,12 +13,15 @@ import {
   Chip,
   Grid,
   Paper,
+  IconButton,
+  Tooltip,
 } from "@mui/material";
 import {
   FaLinkedin,
   FaEnvelope,
   FaExternalLinkAlt,
   FaArrowRight,
+  FaInfoCircle,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -30,6 +33,7 @@ import Typewriter from "./components/Typewriter";
 import SocialLinks from "./components/SocialLinks";
 import LanguageSwitcher from "./components/LanguageSwitcher";
 import ProjectsPage from "./pages/ProjectsPage";
+import ProjectDetailDialog from "./components/ProjectDetailDialog";
 
 // Professioni che si alternano accanto a "E sono un..." nella home
 const professions = [
@@ -108,6 +112,8 @@ function App() {
   const [professionIndex, setProfessionIndex] = useState(0);
   // true = mostra la pagina "Tutti i progetti" al posto della home
   const [showProjectsPage, setShowProjectsPage] = useState(isProjectsRoute);
+  // Progetto mostrato nel popup di dettaglio (null = popup chiuso)
+  const [selectedProject, setSelectedProject] = useState(null);
   // Serve a sapere se stiamo tornando dalla pagina progetti alla home
   const cameFromProjectsPage = useRef(false);
 
@@ -577,6 +583,7 @@ function App() {
                       Tutta la card è un link: un clic apre il repository GitHub
                       (stessa azione del vecchio pulsante "Vedi su GitHub").
                     */}
+                    <Box sx={{ display: "flex", alignItems: "center" }}>
                     <CardActionArea
                       {...(cardHref
                         ? {
@@ -585,11 +592,16 @@ function App() {
                             target: "_blank",
                             rel: "noopener noreferrer",
                           }
-                        : { component: "div" })}
-                      aria-label={`${t(`${base}.title`)}${
-                        cardHref ? ` - ${t("projects.open_link")}` : ""
-                      }`}
+                        : {
+                            component: "div",
+                            onClick: () => setSelectedProject(project),
+                          })}
+                      aria-label={`${t(`${base}.title`)} - ${t(
+                        cardHref ? "projects.open_link" : "projects.open_details"
+                      )}`}
                       sx={{
+                        flex: 1,
+                        minWidth: 0,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "flex-start",
@@ -658,17 +670,44 @@ function App() {
                           )}
                         </Box>
                       </CardContent>
-                      {/* Icona che indica che il clic apre un link esterno */}
-                      {cardHref && (
-                        <Box sx={{ color: "#00e5ff", pr: 1, display: "flex" }}>
-                          <FaExternalLinkAlt />
-                        </Box>
-                      )}
                     </CardActionArea>
+                    {/* Pulsanti a destra: dettaglio (popup) e link esterno */}
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, pr: 1, pl: 0.5 }}>
+                      <Tooltip title={t("projects.open_details")}>
+                        <IconButton
+                          onClick={() => setSelectedProject(project)}
+                          aria-label={`${t(`${base}.title`)} - ${t("projects.open_details")}`}
+                          sx={{ color: "#00e5ff", fontSize: "1.1rem" }}
+                        >
+                          <FaInfoCircle />
+                        </IconButton>
+                      </Tooltip>
+                      {cardHref && (
+                        <Tooltip title={t("projects.open_link")}>
+                          <IconButton
+                            component="a"
+                            href={cardHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${t(`${base}.title`)} - ${t("projects.open_link")}`}
+                            sx={{ color: "#00e5ff", fontSize: "1rem" }}
+                          >
+                            <FaExternalLinkAlt />
+                          </IconButton>
+                        </Tooltip>
+                      )}
+                    </Box>
+                    </Box>
                   </Card>
                 );
               })}
             </Box>
+
+            {/* Popup con il dettaglio del progetto selezionato */}
+            <ProjectDetailDialog
+              project={selectedProject}
+              onClose={() => setSelectedProject(null)}
+            />
 
             {/* Pulsante finale: porta alla pagina con tutti i progetti in dettaglio */}
             <Box sx={{ textAlign: "center", mt: 5 }}>

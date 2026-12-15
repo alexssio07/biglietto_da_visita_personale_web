@@ -81,7 +81,8 @@
                 ]
             }
         },
-        "open_link": "Apri il progetto"
+        "open_link": "Apri il progetto",
+        "open_details": "Dettagli del progetto"
     },
     "projects3d": {
         "title": "Progetti 3D",
@@ -104,6 +105,7 @@
         "technologies": "Tecnologie utilizzate",
         "github": "Vedi su GitHub",
         "site": "Visita il sito",
-        "private": "Progetto privato: il codice non è pubblico."
+        "private": "Progetto privato: il codice non è pubblico.",
+        "close": "Chiudi"
     }
 }
